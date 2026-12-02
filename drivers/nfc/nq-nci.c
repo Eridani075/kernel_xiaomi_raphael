@@ -765,14 +765,16 @@ static long nfc_ioctl(struct file *pfile, unsigned int cmd,
 		r = nfc_ioctl_power_states(pfile, arg);
 		break;
 	case ESE_SET_PWR:
-		if ((nqx_dev->nqx_info.info.chip_type == NFCC_SN100_A) ||
+		if (IS_ENABLED(CONFIG_MACH_XIAOMI_RAPHAEL) ||
+			(nqx_dev->nqx_info.info.chip_type == NFCC_SN100_A) ||
 			(nqx_dev->nqx_info.info.chip_type == NFCC_SN100_B))
 			r = sn100_ese_pwr(nqx_dev, arg);
 		else
 			r = nqx_ese_pwr(nqx_dev, arg);
 		break;
 	case ESE_GET_PWR:
-		if ((nqx_dev->nqx_info.info.chip_type == NFCC_SN100_A) ||
+		if (IS_ENABLED(CONFIG_MACH_XIAOMI_RAPHAEL) ||
+			(nqx_dev->nqx_info.info.chip_type == NFCC_SN100_A) ||
 			(nqx_dev->nqx_info.info.chip_type == NFCC_SN100_B))
 			r = sn100_ese_pwr(nqx_dev, 3);
 		else
